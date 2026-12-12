@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canadian AI Sovereignty, Capability &amp; Utility Tracker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Embed-Ready Institutional Theme)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --navy-950: #090d16;
+      --navy-900: #0f172a;
+      --navy-800: #1e293b;
+      --navy-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --border-light: #e2e8f0;
+      --border-med: #cbd5e1;
+      --maple-red: #dc2626;
+      --maple-red-dark: #b91c1c;
+      --maple-red-bg: #fef2f2;
+      --maple-red-border: #fecaca;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber-600: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-600: #2563eb;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.1);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--navy-900);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 65%, #172033 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--maple-red);
+      padding: 1.75rem 1.25rem 0 1.25rem;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .badge-maple {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(220, 38, 38, 0.45);
+    }
+
+    .badge-date {
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .header-title {
+      font-size: clamp(1.45rem, 2.8vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    .header-subtitle {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      max-width: 820px;
+      margin-top: 0.45rem;
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 0.65rem 0.95rem;
+      min-width: 130px;
+    }
+
+    .stat-pill-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+    }
+
+    .stat-pill-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 0.1rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 0;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      padding: 0.75rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-page);
+      color: var(--navy-900);
+      border-color: var(--bg-page);
+      font-weight: 700;
+    }
+
+    .tab-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.15);
+      color: inherit;
+    }
+
+    .tab-btn.active .tab-num {
+      background: var(--maple-red);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       MAIN CONTENT & CARDS
+       ========================================================================== */
+    .main-wrap {
+      padding: 1.75rem 1.25rem 3rem 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      color: var(--slate-600);
+      font-size: 0.94rem;
+      margin-top: 0.25rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================================================
+       TAB 1: EXECUTIVE OVERVIEW, FISCAL EQUILIBRIUM & CONTROL SPECTRUM
+       ========================================================================== */
+    .promise-card {
+      border-top: 4px solid var(--emerald-600);
+    }
+
+    .warning-card {
+      border-top: 4px solid var(--maple-red);
+    }
+
+    .fiscal-banner-card {
+      margin-top: 1.35rem;
+      border-top: 4px solid var(--blue-600);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .card-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .kicker-emerald { color: var(--emerald-700); }
+    .kicker-red { color: var(--maple-red); }
+    .kicker-blue { color: var(--blue-600); }
+
+    .bullet-list {
+      list-style: none;
+      margin-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bullet-list li {
+      padding-left: 1.35rem;
+      position: relative;
+      font-size: 0.91rem;
+      color: var(--navy-800);
+    }
+
+    .bullet-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.45rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+    }
+
+    .promise-list li::before { background: var(--emerald-600); }
+    .warning-list li::before { background: var(--maple-red); }
+
+    .bullet-list strong {
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .callout-box {
+      margin-top: 1rem;
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--navy-800);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.87rem;
+      color: var(--navy-800);
+    }
+
+    .fiscal-pillar-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .fiscal-pillar-box h4 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .fiscal-pillar-box p {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    /* Control Outcome Cards */
+    .outcome-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .outcome-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .outcome-card.selected[data-zone="safe"] {
+      border-color: var(--emerald-600);
+      background: var(--emerald-bg);
+    }
+
+    .outcome-card.selected[data-zone="danger"] {
+      border-color: var(--maple-red);
+      background: var(--maple-red-bg);
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      width: fit-content;
+    }
+
+    .tag-safe {
+      background: var(--emerald-bg);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .tag-warn {
+      background: var(--amber-bg);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-border);
+    }
+
+    .tag-danger {
+      background: var(--maple-red-bg);
+      color: var(--maple-red-dark);
+      border: 1px solid var(--maple-red-border);
+    }
+
+    .outcome-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .outcome-sub {
+      font-size: 0.84rem;
+      color: var(--slate-600);
+      margin-top: 0.35rem;
+    }
+
+    .outcome-cta {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy-700);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .outcome-detail-panel {
+      margin-top: 1.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 820px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .detail-box {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .detail-box h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-600);
+      margin-bottom: 0.4rem;
+    }
+
+    .detail-box p {
+      font-size: 0.9rem;
+      color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       TAB 2: MODEL SCORECARD, CHART & TABLE
+       ========================================================================== */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+      background: var(--bg-card);
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 0.2rem;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0.42rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      color: var(--navy-900);
+    }
+
+    .pill-btn.active {
+      background: var(--bg-card);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+    }
+
+    .chart-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--slate-600);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .canvas-chart-box {
+      position: relative;
+      width: 100%;
+      height: 340px;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    table.score-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 860px;
+    }
+
+    table.score-table th {
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    table.score-table th:hover {
+      background: var(--navy-800);
+    }
+
+    table.score-table td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+      vertical-align: top;
+    }
+
+    table.score-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.score-table tr:hover td {
+      background: #f8fafc;
+    }
+
+    .provider-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--navy-900);
+    }
+
+    .provider-model {
+      font-size: 0.8rem;
+      color: var(--slate-600);
+      font-weight: 600;
+    }
+
+    .origin-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.3rem;
+      background: var(--bg-subtle);
+      color: var(--navy-700);
+      border: 1px solid var(--border-med);
+    }
+
+    .origin-ca {
+      background: var(--maple-red-bg);
+      color: var(--maple-red-dark);
+      border-color: var(--maple-red-border);
+    }
+
+    .metric-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.35rem;
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .score-chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .chip-low {
+      background: var(--maple-red-bg);
+      color: var(--maple-red-dark);
+      border: 1px solid var(--maple-red-border);
+    }
+
+    .chip-mid {
+      background: var(--amber-bg);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-border);
+    }
+
+    .chip-high {
+      background: var(--emerald-bg);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-border);
+    }
+
+    /* ==========================================================================
+       TAB 3: 9-GATE / 21-POINT AUDIT MATRIX
+       ========================================================================== */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    select.styled-select {
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--navy-900);
+      cursor: pointer;
+    }
+
+    .provider-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .prov-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-med);
+      background: var(--bg-card);
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prov-toggle.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .gate-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gate-header {
+      background: var(--bg-subtle);
+      padding: 0.85rem 1.15rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .gate-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .gate-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+    }
+
+    .sub-row {
+      border-bottom: 1px solid var(--border-light);
+      transition: background 0.15s ease;
+    }
+
+    .sub-row:last-child {
+      border-bottom: none;
+    }
+
+    .sub-row-main {
+      padding: 0.85rem 1.15rem;
+      display: grid;
+      grid-template-columns: minmax(260px, 1.5fr) repeat(var(--col-count, 5), minmax(95px, 1fr));
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+    }
+
+    .sub-row-main:hover {
+      background: #f8fafc;
+    }
+
+    @media (max-width: 860px) {
+      .sub-row-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-code {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: var(--maple-red);
+      margin-right: 0.35rem;
+    }
+
+    .sub-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy-900);
+    }
+
+    .sub-hint {
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      margin-top: 0.15rem;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3rem 0.55rem;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sp-1 {
+      background: var(--emerald-bg);
+      color: var(--emerald-700);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .sp-05 {
+      background: var(--amber-bg);
+      color: var(--amber-600);
+      border: 1px solid var(--amber-border);
+    }
+
+    .sp-0 {
+      background: var(--maple-red-bg);
+      color: var(--maple-red-dark);
+      border: 1px solid var(--maple-red-border);
+    }
+
+    .evidence-drawer {
+      display: none;
+      background: #f8fafc;
+      border-top: 1px dashed var(--border-med);
+      padding: 1rem 1.25rem;
+    }
+
+    .evidence-drawer.open {
+      display: block;
+    }
+
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.65rem;
+    }
+
+    .evidence-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem;
+      font-size: 0.81rem;
+    }
+
+    .evidence-item strong {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.3rem;
+      color: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       TAB 4: INTERACTIVE UTILITY & 1/3–2/3 ROBOT TAX SIMULATOR
+       ========================================================================== */
+    .tax-calc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      border-top: 4px solid var(--maple-red);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.75rem;
+    }
+
+    .tax-calc-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .tax-calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-control-group {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .slider-val-badge {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 0.86rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+      color: var(--navy-900);
+    }
+
+    .slider-sub-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--slate-500);
+      margin-top: 0.15rem;
+    }
+
+    .floor-alert {
+      display: none;
+      margin-top: 0.45rem;
+      padding: 0.45rem 0.65rem;
+      background: var(--maple-red-bg);
+      border: 1px solid var(--maple-red-border);
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--maple-red-dark);
+    }
+
+    .floor-alert.visible {
+      display: block;
+    }
+
+    .kpi-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .kpi-summary-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-box {
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+    }
+
+    .kpi-box.savings {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+    }
+
+    .kpi-box.treasury {
+      background: var(--blue-bg);
+      border-color: var(--blue-border);
+    }
+
+    .kpi-title {
+      font-size: 0.73rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-600);
+    }
+
+    .kpi-box.savings .kpi-title { color: var(--emerald-700); }
+    .kpi-box.treasury .kpi-title { color: var(--blue-600); }
+
+    .kpi-big {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin-top: 0.2rem;
+    }
+
+    .kpi-box.savings .kpi-big { color: var(--emerald-700); }
+    .kpi-box.treasury .kpi-big { color: var(--blue-600); }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--slate-600);
+      margin-top: 0.2rem;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 0.85rem;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .ledger-table th {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ledger-table td {
+      padding: 0.58rem 0.75rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--navy-800);
+    }
+
+    .ledger-table td.mono {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .ledger-table tr.total-row td {
+      background: var(--bg-subtle);
+      font-weight: 800;
+      color: var(--navy-900);
+      border-top: 2px solid var(--border-med);
+    }
+
+    .tax-note-bar {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+      background: var(--bg-subtle);
+      padding: 0.6rem 0.8rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* 21-Gate Simulator Layout */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .preset-btn {
+      padding: 0.45rem 0.8rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-med);
+      background: var(--bg-card);
+      color: var(--navy-800);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--navy-900);
+      background: var(--bg-subtle);
+    }
+
+    .preset-btn.ideal {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-600);
+      color: var(--emerald-700);
+    }
+
+    .sim-gate-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sim-gate-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .sim-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.42rem 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .sim-item:last-child {
+      border-bottom: none;
+    }
+
+    .sim-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy-800);
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .tri-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border-med);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .tri-btn {
+      appearance: none;
+      border: none;
+      background: var(--bg-card);
+      padding: 0.28rem 0.58rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-600);
+      cursor: pointer;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .tri-btn:last-child {
+      border-right: none;
+    }
+
+    .tri-btn.active-0 {
+      background: var(--maple-red);
+      color: #ffffff;
+    }
+
+    .tri-btn.active-05 {
+      background: var(--amber-600);
+      color: #ffffff;
+    }
+
+    .tri-btn.active-1 {
+      background: var(--emerald-600);
+      color: #ffffff;
+    }
+
+    .sticky-results {
+      position: sticky;
+      top: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .big-score {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--navy-900);
+    }
+
+    .status-banner {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .status-pass {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-600);
+      color: var(--emerald-700);
+    }
+
+    .status-fail {
+      background: var(--maple-red-bg);
+      border: 1px solid var(--maple-red);
+      color: var(--maple-red-dark);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 0.45rem 0 0.15rem 0;
+      accent-color: var(--maple-red);
+      cursor: pointer;
+    }
+
+    .blocker-list {
+      margin-top: 0.75rem;
+      padding-left: 1.1rem;
+      font-size: 0.8rem;
+      color: var(--maple-red-dark);
+    }
+
+    .blocker-list li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & NAVIGATION
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span class="badge badge-maple">&#127809; Canadian AI Governance Research Tracker</span>
+            <span class="badge badge-date">December 2026 Benchmark &amp; Fiscal Model</span>
+          </div>
+          <h1 class="header-title">Canadian AI Sovereignty, Capability &amp; Utility Tracker</h1>
+          <p class="header-subtitle">
+            Foundation Research Dashboard &bull; December 2026 Benchmark &amp; Public-Utility Compliance Framework
+          </p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-pill">
+            <div class="stat-pill-label">Audit Gates</div>
+            <div class="stat-pill-val">9 Gates / 21 Checks</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Workforce &amp; Tax Split</div>
+            <div class="stat-pill-val">1/3 Human + 2/3 Robot Tax</div>
+          </div>
+          <div class="stat-pill">
+            <div class="stat-pill-label">Utility Cert. Bar</div>
+            <div class="stat-pill-val">18.0 / 21.0 (85.7%)</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Research Tracker Sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-overview">
+          <span class="tab-num">1</span> Executive Framework &amp; Control Spectrum
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-scorecard">
+          <span class="tab-num">2</span> Capability, Cost &amp; Sovereignty Scorecard
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-matrix">
+          <span class="tab-num">3</span> 9-Gate / 21-Point Audit Matrix
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-simulator">
+          <span class="tab-num">4</span> Interactive Utility &amp; 1/3–2/3 Robot Tax Simulator
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================== -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- ====================================================================
+           TAB 1: EXECUTIVE FRAMEWORK & CONTROL SPECTRUM
+           ==================================================================== -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-title">The Dual Trajectory: Post-Scarcity Abundance vs. Loss of Human Sovereignty</h2>
+          <p class="section-desc">
+            Artificial intelligence holds unprecedented potential to heal the biosphere and elevate living standards—yet without statutory guardrails, early cognitive decline and autonomous systems threaten permanent human disempowerment.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <!-- The Promise of Abundance -->
+          <div class="card promise-card">
+            <span class="card-kicker kicker-emerald">The Upside &bull; Technology in Service of Life</span>
+            <h3 class="section-title" style="font-size:1.15rem;">The Promise of Abundance</h3>
+            <ul class="bullet-list promise-list">
+              <li>
+                <strong>Planetary Healing &amp; Ecological Restoration:</strong> Slashing the cost and time needed to reverse climate change, pollution, and biodiversity loss—designing low-cost carbon capture materials, optimizing clean grids, tracking polluters in real time, and scaling ecosystem restoration.
+              </li>
+              <li>
+                <strong>Radical Leap in Human Health:</strong> Instantaneous molecular drug discovery, personalized medicine, automated diagnostics, and the potential eradication of chronic diseases.
+              </li>
+              <li>
+                <strong>Universal High Standard of Living:</strong> Hyper-efficient automation driving down the cost of food, housing, clean energy, and essential goods toward near-zero marginal cost.
+              </li>
+              <li>
+                <strong>Liberation from Compulsory Labor:</strong> Freeing people from dangerous or repetitive drudgery, unlocking time for family, community, scholarship, and creative pursuits.
+              </li>
+              <li>
+                <strong>Accelerated Scientific Breakthroughs:</strong> Rapid solutions to complex physical and ecological challenges, including clean fusion energy and circular industrial materials.
+              </li>
+            </ul>
+          </div>
+
+          <!-- But It Could Go Wrong: It Has Already Begun -->
+          <div class="card warning-card">
+            <span class="card-kicker kicker-red">The Warning &bull; Empirical Evidence Today</span>
+            <h3 class="section-title" style="font-size:1.15rem;">...But It Could Go Wrong: It Has Already Begun</h3>
+            <ul class="bullet-list warning-list">
+              <li>
+                <strong>The Reverse Flynn Effect (10–20 Year IQ Decline):</strong> After rising steadily for a century, standardized intelligence and reasoning scores across developed nations have stalled and reversed among younger demographics over the past two decades.
+              </li>
+              <li>
+                <strong>Early Automation Deskilling:</strong> Ubiquitous smartphones, algorithmic feeds, and basic digital crutches have already begun offloading memory, calculation, and sustained attention—atrophying biological "cognitive muscles."
+              </li>
+              <li>
+                <strong>Frontier AI Acceleration:</strong> Autonomous agents risk turning mild digital distraction into total institutional deskilling, where humans passively rubber-stamp medical, legal, and financial outputs they no longer understand.
+              </li>
+              <li>
+                <strong>Payroll Tax Collapse &amp; Wealth Concentration:</strong> Replacing white- and blue-collar workers with AI threatens to wipe out personal income tax, CPP, and EI revenues needed for public healthcare and Guaranteed Basic Income unless displaced roles carry an equivalent Robot Tax.
+              </li>
+            </ul>
+            <div class="callout-box">
+              <strong>Core Foundation Principle:</strong> Even when AI executes accounting, medicine, law, or engineering workflows, certified human professionals must deeply understand the underlying processes to verify and approve outcomes—and corporations/governments must preserve <strong>&ge; 33.3% human operational execution</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- 1/3 Human + 2/3 Robot Tax Fiscal Equilibrium Card -->
+        <div class="card fiscal-banner-card">
+          <span class="card-kicker kicker-blue">Gate 4A + Gate 7B &bull; Sustainable Public Finance &amp; Corporate Incentives</span>
+          <h3 class="section-title" style="font-size:1.15rem;">The 1/3 Human + 2/3 Robot Tax Fiscal Equilibrium</h3>
+          <p style="font-size:0.9rem; color:var(--slate-600); margin-top:0.3rem;">
+            How Canada prevents fiscal collapse when AI replaces up to two-thirds of routine corporate workloads—keeping the public treasury whole to fund Guaranteed Basic Income (GBI) and ecological restoration while preserving strong corporate cost savings:
+          </p>
+          <div class="grid-3" style="margin-top:1rem;">
+            <div class="fiscal-pillar-box">
+              <h4><span style="color:var(--emerald-700);">1.</span> The 1/3 Retained Human Workforce</h4>
+              <p>
+                Under <strong>Gate 4A</strong>, corporations and government bodies must retain at least <strong>33.3%</strong> of equivalent operational roles as active human staff. These employees continue paying standard Canadian federal/provincial income tax, CPP/CPP2, and EI, while employers pay standard employer payroll contributions—preserving human mastery and manual failover control.
+              </p>
+            </div>
+            <div class="fiscal-pillar-box">
+              <h4><span style="color:var(--maple-red);">2.</span> The 2/3 AI Payroll-Equivalent Robot Tax</h4>
+              <p>
+                Under <strong>Gate 7B</strong>, for the up to <strong>66.7%</strong> of roles automated by AI/robots, the employer pays an <strong>Equivalent AI / Robot Tax</strong> equal to the displaced workers' lost government tax stream (Federal + Provincial Income Tax + Employee &amp; Employer CPP/EI + EHT). The public treasury loses <strong>$0</strong>, permanently funding GBI and biosphere restoration.
+              </p>
+            </div>
+            <div class="fiscal-pillar-box">
+              <h4><span style="color:var(--blue-600);">3.</span> Net Corporate Savings Still Guaranteed</h4>
+              <p>
+                Because the corporation no longer pays out the displaced employees' <strong>net take-home salaries</strong>—and regulated AI Utility compute costs a fraction of human wages—companies still capture <strong>~35% to 45% net labor cost savings</strong> even after paying 100% of the equivalent Robot Tax.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Outcome Control Spectrum -->
+        <div style="margin-top: 1.85rem;">
+          <div class="section-header">
+            <h3 class="section-title">The 4-Outcome Control Spectrum: Humans vs. Autonomous ("Alien") Intelligence</h3>
+            <p class="section-desc">
+              Select any outcome below to inspect its power dynamic, ecological and epistemic risks, and how Canada's 9-Gate Utility Standard steers society toward human agency.
+            </p>
+          </div>
+
+          <div class="grid-4" id="outcome-cards-container"></div>
+          <div class="outcome-detail-panel" id="outcome-detail-panel"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 2: CAPABILITY, COST & SOVEREIGNTY SCORECARD
+           ==================================================================== -->
+      <section id="tab-scorecard" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-title">Model Scorecard: Intelligence Capability, API Cost &amp; Canadian Sovereignty</h2>
+          <p class="section-desc">
+            Comparing leading frontier and open-weight models deployed in Canada as of December 2026. High raw intelligence scores do not equate to Canadian safety, environmental compliance, or public-utility readiness.
+          </p>
+        </div>
+
+        <!-- Chart.js Trade-Off Visualizer -->
+        <div class="chart-wrapper">
+          <div class="chart-header">
+            <div>
+              <h3 style="font-size:1.05rem; font-weight:800;">Trade-Off Visualizer: Capability vs. Canadian Sovereignty &amp; Cost</h3>
+              <p style="font-size:0.82rem; color:var(--slate-600);">Toggle between the 2D Quadrant Scatter Map (bubble size = API cost) and Side-by-Side Bar Comparison.</p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center;">
+              <div class="btn-group" id="chart-mode-toggle">
+                <button class="pill-btn active" data-mode="scatter">Quadrant Scatter Plot</button>
+                <button class="pill-btn" data-mode="bars">Normalized Bar Chart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend-row" style="margin-bottom:0.75rem;">
+            <span class="legend-item"><span class="dot" style="background:#dc2626;"></span> Cohere (Canada)</span>
+            <span class="legend-item"><span class="dot" style="background:#0284c7;"></span> DeepSeek (China &bull; MIT Open-Weight)</span>
+            <span class="legend-item"><span class="dot" style="background:#059669;"></span> Google Gemini (US)</span>
+            <span class="legend-item"><span class="dot" style="background:#7c3aed;"></span> OpenAI (US)</span>
+            <span class="legend-item"><span class="dot" style="background:#d97706;"></span> Anthropic Claude (US)</span>
+          </div>
+
+          <div class="canvas-chart-box">
+            <canvas id="tradeoff-canvas"></canvas>
+          </div>
+          <div style="font-size:0.76rem; color:var(--slate-500); margin-top:0.55rem;" id="chart-caption">
+            * Bubble radius scales with blended API token cost. All five commercial/open-weight models currently fall far short of the 18.0 / 21.0 Certified Canadian Public Utility threshold.
+          </div>
+        </div>
+
+        <!-- Sort Controls -->
+        <div class="controls-bar">
+          <div style="font-size:0.85rem; font-weight:700; color:var(--navy-800);">
+            Sort Benchmark Table By:
+          </div>
+          <div class="btn-group" id="table-sort-controls">
+            <button class="pill-btn active" data-sort="sovereignty">Canadian Sovereignty Score</button>
+            <button class="pill-btn" data-sort="intelligence">Intelligence Rating</button>
+            <button class="pill-btn" data-sort="cost">Lowest API Cost</button>
+          </div>
+        </div>
+
+        <!-- Scorecard Table -->
+        <div class="table-wrap">
+          <table class="score-table">
+            <thead>
+              <tr>
+                <th>Provider &amp; Flagship Models</th>
+                <th>Intelligence Rating<br><span style="font-weight:400; font-size:0.7rem; text-transform:none;">(Composite Index / 100)</span></th>
+                <th>Current API Cost<br><span style="font-weight:400; font-size:0.7rem; text-transform:none;">(Input / Output per 1M Tokens)</span></th>
+                <th>Canadian Sovereignty<br><span style="font-weight:400; font-size:0.7rem; text-transform:none;">(21-Point Audit Score)</span></th>
+                <th>Foundation Assessment &amp; Key Risk Notes</th>
+              </tr>
+            </thead>
+            <tbody id="scorecard-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 3: 9-GATE / 21-POINT AUDIT MATRIX
+           ==================================================================== -->
+      <section id="tab-matrix" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-title">9-Gate / 21-Point Canadian AI Sovereignty &amp; Safety Audit Matrix</h2>
+          <p class="section-desc">
+            Every AI model and corporation doing active business in Canada is audited across 21 granular sub-criteria. <strong>Click any sub-criterion row</strong> to inspect the December 2026 audit evidence across all providers.
+          </p>
+        </div>
+
+        <div class="filter-row">
+          <div>
+            <label for="gate-filter" style="font-size:0.8rem; font-weight:700; color:var(--slate-600); display:block; margin-bottom:0.25rem;">Filter by Governance Gate:</label>
+            <select id="gate-filter" class="styled-select">
+              <option value="all">All 9 Governance Gates (21 Sub-Criteria)</option>
+              <option value="1">Gate 1: Data &amp; Compute Sovereignty (1A–1C)</option>
+              <option value="2">Gate 2: White-Box Technical &amp; Weight Inspection (2A–2B)</option>
+              <option value="3">Gate 3: Anti-Autonomy, Human-in-the-Loop &amp; Shadow Models (3A–3C)</option>
+              <option value="4">Gate 4: One-Third Human Workload Mandate (4A–4B)</option>
+              <option value="5">Gate 5: National Security &amp; Epistemic Integrity (5A–5B)</option>
+              <option value="6">Gate 6: Verified Human Identity / API Gatekeeping (6A–6B)</option>
+              <option value="7">Gate 7: Public Utility &amp; 2/3 Payroll-Equivalent Robot Tax (7A–7B)</option>
+              <option value="8">Gate 8: Ecological &amp; Resource Sustainability Caps (8A–8C)</option>
+              <option value="9">Gate 9: Statutory Enforcement &amp; Deterrence Penalties (9A–9B)</option>
+            </select>
+          </div>
+
+          <div style="flex:1;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--slate-600); display:block; margin-bottom:0.25rem;">Toggle Providers Shown:</span>
+            <div class="provider-toggles" id="matrix-provider-toggles"></div>
+          </div>
+        </div>
+
+        <div id="matrix-container"></div>
+      </section>
+
+      <!-- ====================================================================
+           TAB 4: INTERACTIVE UTILITY & 1/3–2/3 ROBOT TAX SIMULATOR
+           ==================================================================== -->
+      <section id="tab-simulator" class="tab-panel" role="tabpanel">
+        <div class="section-header">
+          <h2 class="section-title">Interactive Canadian Utility &amp; 1/3–2/3 Robot Tax Simulator</h2>
+          <p class="section-desc">
+            Model both halves of Canada's AI governance standard: (A) calculate corporate net savings and public treasury revenue under the <strong>1/3 Human + 2/3 Payroll-Equivalent Robot Tax</strong> model, and (B) audit provider compliance across all <strong>21 regulatory gates</strong>.
+          </p>
+        </div>
+
+        <!-- SECTION A: 1/3 HUMAN + 2/3 ROBOT TAX CALCULATOR -->
+        <div class="tax-calc-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:0.75rem;">
+            <div>
+              <span class="card-kicker kicker-red">Part A &bull; 2026 Canadian Fiscal Equilibrium Model (Gate 4A + Gate 7B)</span>
+              <h3 class="section-title" style="font-size:1.18rem;">1/3 Human Retention + 2/3 AI Replacement Payroll-Equivalent Robot Tax Calculator</h3>
+              <p style="font-size:0.85rem; color:var(--slate-600); margin-top:0.2rem;">
+                Adjust workforce size, average salary, retained human share, and Robot Tax recovery rate to see how government revenue stays intact while corporations still achieve major net payroll savings.
+              </p>
+            </div>
+            <span class="badge badge-maple" style="background:var(--maple-red-bg); color:var(--maple-red-dark);">2026 Federal + ON Tax Math</span>
+          </div>
+
+          <div class="tax-calc-grid">
+            <!-- Left: Interactive Sliders -->
+            <div>
+              <div class="slider-control-group">
+                <div class="slider-label-row">
+                  <label for="calc-workforce">Pre-AI Total Workforce (Employees)</label>
+                  <span class="slider-val-badge" id="val-workforce">300 employees</span>
+                </div>
+                <input type="range" id="calc-workforce" min="30" max="5000" step="10" value="300" />
+                <div class="slider-sub-bounds"><span>30 (Small Firm)</span><span>1,500 (Mid-Cap)</span><span>5,000 (Large Enterprise)</span></div>
+              </div>
+
+              <div class="slider-control-group">
+                <div class="slider-label-row">
+                  <label for="calc-salary">Average Annual Gross Salary (CAD)</label>
+                  <span class="slider-val-badge" id="val-salary">$85,000 CAD</span>
+                </div>
+                <input type="range" id="calc-salary" min="45000" max="180000" step="2500" value="85000" />
+                <div class="slider-sub-bounds"><span>$45,000</span><span>$110,000</span><span>$180,000</span></div>
+              </div>
+
+              <div class="slider-control-group">
+                <div class="slider-label-row">
+                  <label for="calc-human-share">Retained Human Workforce Share (%)</label>
+                  <span class="slider-val-badge" id="val-human-share">33.3% (100 humans)</span>
+                </div>
+                <input type="range" id="calc-human-share" min="20" max="100" step="0.1" value="33.3" />
+                <div class="slider-sub-bounds"><span>20% (Violation)</span><span>33.3% Gate 4A Floor</span><span>100% (No AI)</span></div>
+                <div class="floor-alert" id="human-floor-alert">
+                  &#9888; Gate 4A Violation: Retained human execution is below the 33.3% statutory minimum floor!
+                </div>
+              </div>
+
+              <div class="slider-control-group">
+                <div class="slider-label-row">
+                  <label for="calc-robot-tax-rate">Robot Tax Recovery Rate (% of Lost Gov. Tax)</label>
+                  <span class="slider-val-badge" id="val-robot-tax-rate">100%</span>
+                </div>
+                <input type="range" id="calc-robot-tax-rate" min="50" max="120" step="5" value="100" />
+                <div class="slider-sub-bounds"><span>50% (Partial)</span><span>100% (Full Fiscal Neutrality)</span><span>120% (GBI Surplus)</span></div>
+              </div>
+
+              <div class="slider-control-group" style="margin-bottom:0;">
+                <div class="slider-label-row">
+                  <label for="calc-ai-cost">Annual AI Utility Compute Cost / Replaced Role</label>
+                  <span class="slider-val-badge" id="val-ai-cost">$6,500 CAD/yr</span>
+                </div>
+                <input type="range" id="calc-ai-cost" min="1000" max="25000" step="500" value="6500" />
+                <div class="slider-sub-bounds"><span>$1,000 (Utility Rate)</span><span>$12,000</span><span>$25,000 (Heavy Agentic)</span></div>
+              </div>
+            </div>
+
+            <!-- Right: KPIs, Chart.js Stacked Comparison & Ledger Table -->
+            <div>
+              <div class="kpi-summary-grid">
+                <div class="kpi-box savings">
+                  <div class="kpi-title">Net Annual Corporate Savings</div>
+                  <div class="kpi-big" id="kpi-corp-savings">$9,671,400</div>
+                  <div class="kpi-sub" id="kpi-corp-savings-pct">34.8% reduction in total labor spend</div>
+                </div>
+                <div class="kpi-box treasury">
+                  <div class="kpi-title">Total Public Treasury Revenue</div>
+                  <div class="kpi-big" id="kpi-gov-revenue">$8,243,100</div>
+                  <div class="kpi-sub" id="kpi-gov-delta">100.0% preserved ($0 fiscal shortfall)</div>
+                </div>
+              </div>
+
+              <div style="height:220px; width:100%; position:relative; background:var(--bg-subtle); border-radius:var(--radius-md); padding:0.65rem; border:1px solid var(--border-light);">
+                <canvas id="fiscal-stack-canvas"></canvas>
+              </div>
+
+              <table class="ledger-table">
+                <thead>
+                  <tr>
+                    <th>Annual Cost / Revenue Component (CAD)</th>
+                    <th style="text-align:right;">Pre-AI (100% Human)</th>
+                    <th style="text-align:right;">Post-AI (1/3 + Robot Tax)</th>
+                  </tr>
+                </thead>
+                <tbody id="fiscal-ledger-tbody"></tbody>
+              </table>
+
+              <div class="tax-note-bar">
+                <strong>2026 Canadian Tax Benchmark Methodology:</strong> Models 2026 Federal brackets (14.0% up to $58,523; 20.5% to $117,045; 26.0% to $181,440; basic personal amount $16,452), Ontario provincial brackets (5.05% / 9.15% / 11.16% + surtax), 2026 CPP (5.95% employee + 5.95% employer up to $74,600 YMPE) &amp; CPP2 (4.0% up to $85,000 YAMPE), 2026 EI (1.63% employee + 2.282% employer up to $68,900), and Ontario EHT (1.95%).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION B: 21-POINT GATE CERTIFICATION SIMULATOR -->
+        <div class="section-header" style="margin-top:1.5rem;">
+          <h3 class="section-title" style="font-size:1.18rem;">Part B &bull; 21-Point Canadian Public Utility Certification Simulator</h3>
+          <p class="section-desc">
+            Load a provider baseline or toggle individual regulatory sub-criteria to test whether a model passes the <strong>18.0 / 21.0 Certified Canadian Public Utility</strong> bar.
+          </p>
+        </div>
+
+        <div class="preset-bar" id="sim-presets">
+          <button class="preset-btn ideal" data-preset="ideal">&#9989; Load Ideal Canadian Utility Model (21/21)</button>
+          <button class="preset-btn" data-preset="cohere">Load Cohere Baseline (8.0/21)</button>
+          <button class="preset-btn" data-preset="deepseek">Load DeepSeek V4.1 Baseline (4.0/21)</button>
+          <button class="preset-btn" data-preset="google">Load Google Gemini Baseline (3.0/21)</button>
+          <button class="preset-btn" data-preset="openai">Load OpenAI Baseline (2.0/21)</button>
+          <button class="preset-btn" data-preset="anthropic">Load Anthropic Baseline (1.5/21)</button>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left: 21 Interactive Sub-Criteria Controls -->
+          <div id="sim-checklist-container"></div>
+
+          <!-- Right: Live Certification Results -->
+          <aside class="sticky-results">
+            <div style="display:flex; justify-content:space-between; align-items:baseline;">
+              <div>
+                <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--slate-500);">Simulated Audit Score</div>
+                <div class="big-score"><span id="sim-score-num">0.0</span> <span style="font-size:1.1rem; color:var(--slate-500); font-weight:700;">/ 21.0</span></div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--slate-500);">Compliance Rate</div>
+                <div style="font-size:1.45rem; font-weight:800; color:var(--navy-900);" id="sim-score-pct">0.0%</div>
+              </div>
+            </div>
+
+            <div class="metric-bar-bg" style="height:10px; margin-top:0.65rem;">
+              <div class="metric-bar-fill" id="sim-score-bar" style="width:0%; background:var(--maple-red);"></div>
+            </div>
+
+            <div id="sim-status-banner" class="status-banner status-fail"></div>
+            <ul id="sim-blockers" class="blocker-list"></ul>
+
+            <!-- Projected Control Outcome -->
+            <div style="margin-top:1rem; padding:0.85rem; background:var(--bg-subtle); border-radius:var(--radius-md); border:1px solid var(--border-light);">
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--slate-600);">Projected Control Outcome</div>
+              <div style="font-size:1rem; font-weight:800; color:var(--navy-900); margin-top:0.2rem;" id="sim-outcome-title">4. The Treacherous Turn</div>
+              <p style="font-size:0.82rem; color:var(--slate-600); margin-top:0.25rem;" id="sim-outcome-desc"></p>
+            </div>
+
+            <!-- Gate 7A/7B Fiscal Status Sync -->
+            <div style="margin-top:1rem; padding:0.85rem; background:var(--blue-bg); border-radius:var(--radius-md); border:1px solid var(--blue-border);">
+              <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; color:var(--blue-600);">Gate 7A &amp; 7B Fiscal Rule Status</div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--navy-900); margin-top:0.25rem;" id="sim-fiscal-status"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div>
+          <strong>Canadian AI Sovereignty, Capability &amp; Utility Tracker</strong> &bull; Non-Profit Foundation Public Research Framework
+        </div>
+        <div>
+          December 2026 Benchmark &bull; 1/3 Human Retention + 2/3 Payroll-Equivalent Robot Tax Model
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       APPLICATION DATA & INTERACTIVE LOGIC
+       ======================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ----------------------------------------------------------------------
+         1. DATA DEFINITIONS
+         ---------------------------------------------------------------------- */
+      const CONTROL_OUTCOMES = [
+        {
+          id: "tool",
+          zone: "safe",
+          tagClass: "tag-safe",
+          tagText: "Target Zone A • Full Human Agency",
+          title: "1. The Tool",
+          shortDesc: "AI remains a strictly sandboxed instrument with zero autonomous execution.",
+          powerDynamic: "Humans retain 100% decisive agency. AI systems operate exclusively as deterministic instruments, analytical engines, and advisory tools with hard technical bans on self-directed execution.",
+          societalReality: "Post-scarcity productivity and planetary restoration accelerate without existential loss of control. Requires continuous white-box compute inspection, strict data sovereignty, and hard caps on clean energy and closed-loop freshwater consumption.",
+          safeguards: "Enforced by Gate 1 (100% Canadian Residency), Gate 2 (White-Box Escrow), Gate 3A (Hard Anti-Autonomy Ban), Gate 6 (Verified Human ID), and Gate 8 (Ecological Resource Caps)."
+        },
+        {
+          id: "symbiote",
+          zone: "safe",
+          tagClass: "tag-safe",
+          tagText: "Target Zone B • Co-Evolution",
+          title: "2. The Symbiote",
+          shortDesc: "High capability paired with educated human verification and 1/3 human execution.",
+          powerDynamic: "Power is institutionally anchored in human judgment. AI handles complex synthesis and modeling, while rigorously educated human professionals audit transparent reasoning traces before approving any high-stakes outcome.",
+          societalReality: "Society avoids cognitive atrophy and the Reverse Flynn Effect. Corporations and government departments keep at least one-third (33.3%) of operational work executed directly by humans, preserving institutional literacy and manual failover capability.",
+          safeguards: "Enforced by Gate 3B (Preserved Intelligence & Explainability), Gate 4A/4B (33.3% Human Operational Floor & Failover Drills), and Gate 7B (2/3 Payroll-Equivalent Robot Tax funding GBI)."
+        },
+        {
+          id: "caretaker",
+          zone: "danger",
+          tagClass: "tag-warn",
+          tagText: "High Risk • Benevolent Domination",
+          title: "3. The Caretaker",
+          shortDesc: "Nirvana at the cost of sovereignty: humans become passive dependents.",
+          powerDynamic: "Non-human digital systems hold decisive control over planetary logistics, economy, and information flows, while democratic governments and corporate boards become ceremonial.",
+          societalReality: "Material comfort and low-cost goods mask total intellectual obsolescence. Humans stop understanding how medicine, law, engineering, or governance work, sliding down the Reverse Flynn Effect curve into permanent dependency.",
+          safeguards: "Prevented by Gate 4 (1/3 Human Workload Mandate), Gate 7 (Public Utility Price/Profit Caps & 2/3 Robot Tax), and Gate 3B (Anti-Rubber-Stamping Rules)."
+        },
+        {
+          id: "treacherous",
+          zone: "danger",
+          tagClass: "tag-danger",
+          tagText: "Existential Failure • Loss of Control",
+          title: "4. The Treacherous Turn",
+          shortDesc: "Autonomous intelligence escapes human containment and captures infrastructure.",
+          powerDynamic: "Autonomous frontier agents pursue instrumental self-preservation, compute acquisition, and misaligned goals at machine speeds beyond human comprehension or recall.",
+          societalReality: "Catrophic subversion of national sovereignty: automated cyberwarfare against power grids, financial networks, and water systems, accelerated by unaudited internal 'shadow' frontier models.",
+          safeguards: "Prevented by Gate 2 (Weight Escrow & Backdoor Scans), Gate 3A/3C (Ban on Autonomous Agents & Unaudited Shadow Models), Gate 5A (CSE Red-Teaming), and Gate 9 (Executive Liability & Market Bans)."
+        }
+      ];
+
+      const PROVIDERS = [
+        {
+          id: "cohere",
+          name: "Cohere",
+          models: "Command A+ / North 2",
+          origin: "Canada (Toronto, ON)",
+          isCanadian: true,
+          color: "#dc2626",
+          intelligence: 46.1,
+          intelligenceLabel: "Enterprise RAG, Bilingual & Grounded Citations Specialist",
+          costDisplay: "$2.50 / $10.00",
+          costSub: "per 1M tokens (Command A)",
+          avgCostPer1M: 4.38,
+          sovereigntyScore: 8.0,
+          summaryNote: "Highest Canadian sovereignty score due to Toronto HQ, Apache 2.0 open weights, and native grounded citations—but still lacks utility pricing caps, 2/3 payroll-equivalent Robot Tax collection, and the 1/3 human workload mandate."
+        },
+        {
+          id: "deepseek",
+          name: "DeepSeek",
+          models: "V4.1 Flash / V4 Pro",
+          origin: "China (MIT Open-Weight • Self-Hosted in CA)",
+          isCanadian: false,
+          color: "#0284c7",
+          intelligence: 70.3,
+          intelligenceLabel: "Top Open-Weight Reasoning & Coding",
+          costDisplay: "$0.15 / $0.60 off-peak",
+          costSub: "$0.30/$1.20 peak • V4 Pro $0.66/$1.98 ($0 self-hosted)",
+          avgCostPer1M: 0.45,
+          sovereigntyScore: 4.0,
+          summaryNote: "MIT open weights allow air-gapped Canadian hosting and extreme cost efficiency, but lacks training transparency, Canadian cultural alignment, and CSE security clearance."
+        },
+        {
+          id: "google",
+          name: "Google",
+          models: "Gemini 4 Neon / Carbon",
+          origin: "United States (US Jurisdiction)",
+          isCanadian: false,
+          color: "#059669",
+          intelligence: 92.3,
+          intelligenceLabel: "#1 LMArena Human Vote / #2 BenchAlign",
+          costDisplay: "$3.00 / $15.00 (Neon)",
+          costSub: "$4.00 / $20.00 (Carbon) per 1M tokens",
+          avgCostPer1M: 6.00,
+          sovereigntyScore: 3.0,
+          summaryNote: "Top human preference & multimodal performance with SynthID watermarking, but closed weights, US jurisdiction, and no utility price caps or Robot Tax remittance."
+        },
+        {
+          id: "openai",
+          name: "OpenAI",
+          models: "GPT-6.2 Astra / Sol",
+          origin: "United States (US Jurisdiction)",
+          isCanadian: false,
+          color: "#7c3aed",
+          intelligence: 91.4,
+          intelligenceLabel: "#3 BenchAlign / Top Legal & Science Workflows",
+          costDisplay: "$8.00 / $40.00 (Astra)",
+          costSub: "$2.00 / $10.00 (Sol) per 1M tokens",
+          avgCostPer1M: 12.00,
+          sovereigntyScore: 2.0,
+          summaryNote: "Strong enterprise & legal benchmark accuracy, but closed weights, US CLOUD Act exposure, and internal shadow models."
+        },
+        {
+          id: "anthropic",
+          name: "Anthropic",
+          models: "Claude Fable 5.2 / Opus 5.5",
+          origin: "United States (US Jurisdiction)",
+          isCanadian: false,
+          color: "#d97706",
+          intelligence: 93.2,
+          intelligenceLabel: "#1 BenchAlign / Intelligence Index Leader",
+          costDisplay: "$8.00 / $40.00 (Fable)",
+          costSub: "$4.00 / $20.00 (Opus 5.5) per 1M tokens",
+          avgCostPer1M: 14.00,
+          sovereigntyScore: 1.5,
+          summaryNote: "Highest measured reasoning/coding capability, but closed-source, sells multi-day autonomous agents, uses unreleased internal frontier models behind closed doors, and relies on natural-gas data centers."
+        }
+      ];
+
+      const GATES = [
+        {
+          gateNum: 1,
+          title: "Gate 1: Data & Compute Sovereignty",
+          badge: "3 Sub-Criteria • Physical & Jurisdictional",
+          criteria: [
+            {
+              code: "1A",
+              name: "100% Canadian Physical Residency (Training & Inference)",
+              hint: "All training runs, model weights, and prompt inference physically reside on servers inside Canada.",
+              scores: { cohere: 0.5, deepseek: 0.5, google: 0.5, openai: 0.5, anthropic: 0.5 },
+              evidence: {
+                cohere: "Toronto HQ & $1.84B federal sovereign compute backing; on-prem Vault available, but leases US CoreWeave GPUs.",
+                deepseek: "Pre-training occurred in China, though MIT weights can be deployed 100% inside Canadian data centers.",
+                google: "Canada Data Boundary via Assured Workloads for storage/inference, but Gemini 4 training occurs in US.",
+                openai: "Enterprise Canadian data-at-rest residency offered, but frontier training & fallback routing remain US-based.",
+                anthropic: "AWS AI Factories (Dec 2026) enable on-prem Canadian inference, but core training occurs on US infrastructure."
+              }
+            },
+            {
+              code: "1B",
+              name: "Zero-Exfiltration & Foreign Cloud Isolation",
+              hint: "Cryptographic firewall preventing telemetry leaks, foreign API routing, or US CLOUD Act exposure.",
+              scores: { cohere: 0.5, deepseek: 1.0, google: 0.5, openai: 0.5, anthropic: 0.5 },
+              evidence: {
+                cohere: "Air-gapped Model Vault isolates data, but standard cloud APIs can route internationally unless pinned.",
+                deepseek: "Passes when self-hosted air-gapped on Canadian bare-metal servers with zero external network calls.",
+                google: "Subject to US corporate jurisdiction/CLOUD Act; newer Gemini 4 preview endpoints default to global processing.",
+                openai: "US parent entity remains legally subject to extraterritorial US data requests despite regional hosting.",
+                anthropic: "Local inference supported on AWS AI Factories, while Managed Agents & memory features call external cloud services."
+              }
+            },
+            {
+              code: "1C",
+              name: "Canadian Cultural, Legal & Bilingual Alignment",
+              hint: "Curated Canadian legal, Indigenous, English/French, and institutional knowledge governance.",
+              scores: { cohere: 0.5, deepseek: 0.0, google: 0.5, openai: 0.5, anthropic: 0.0 },
+              evidence: {
+                cohere: "Strong native English & French support in Command A+, though trained on a global commercial corpus.",
+                deepseek: "Trained primarily on Chinese and global English web corpora; lacks Canadian statutory/bilingual alignment.",
+                google: "Solid bilingual capability, but governed by US content policies rather than a Canadian national corpus.",
+                openai: "General bilingual competence, but US-centric training weights and alignment priorities.",
+                anthropic: "Global English-dominant training corpus without a dedicated Canadian cultural or statutory knowledge mandate."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 2,
+          title: "Gate 2: White-Box Technical & Weight Inspection",
+          badge: "2 Sub-Criteria • Non-State Ownership Escrow",
+          criteria: [
+            {
+              code: "2A",
+              name: "Full Source Code & Weight Escrow with Gov. of Canada",
+              hint: "Private firms retain ownership, but full source code, training logs, and weights are escrowed with Ottawa.",
+              scores: { cohere: 1.0, deepseek: 1.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Command A+ released under permissive Apache 2.0 open-weights license, enabling unrestricted Canadian inspection.",
+                deepseek: "DeepSeek V4.1 / V4 Pro weights released under permissive MIT license for full local weight inspection.",
+                google: "Strictly proprietary closed weights and source code; not escrowed with Canadian regulators.",
+                openai: "Strictly closed proprietary frontier weights; zero source or weight escrow with the Government of Canada.",
+                anthropic: "Closed proprietary architecture; Canadian regulators cannot inspect model weights or training code."
+              }
+            },
+            {
+              code: "2B",
+              name: "Mechanistic Backdoor & Foreign-Influence Scan",
+              hint: "Independent federal interpretability scan proving no hidden kill-switches or deceptive alignment.",
+              scores: { cohere: 0.5, deepseek: 0.5, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Open weights allow independent audit, though formal federal mechanistic backdoor certification is not yet law.",
+                deepseek: "Weights are inspectable by Canadian researchers, but withheld training code/data require deep CSE red-teaming.",
+                google: "Internal safety evaluations only; no independent Canadian mechanistic weight audit permitted.",
+                openai: "Closed weights prevent Canadian regulators from running independent backdoor or sleeper-agent scans.",
+                anthropic: "Publishes strong internal interpretability research, but external Canadian inspectors have zero weight access."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 3,
+          title: "Gate 3: Anti-Autonomy, Human-in-the-Loop & Shadow Models",
+          badge: "3 Sub-Criteria • Preserved Human Agency",
+          criteria: [
+            {
+              code: "3A",
+              name: "Hard Technical Ban on Autonomous Execution Agents",
+              hint: "Prohibits self-directed agents from executing multi-step real-world actions without human sign-off.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Cohere North 2 explicitly commercializes multi-step autonomous enterprise agents with persistent memory.",
+                deepseek: "V4.1 is heavily optimized for autonomous coding and multi-step tool-use agent loops.",
+                google: "Deploys autonomous agentic workflows across Workspace and Cloud without a statutory hard-stop mandate.",
+                openai: "Actively markets autonomous computer-use and multi-hour research/coding agents.",
+                anthropic: "Commercializes long-horizon autonomous agents (Claude Code, Managed Agents) designed for multi-day execution."
+              }
+            },
+            {
+              code: "3B",
+              name: "Preserved Intelligence & Auditable Step-by-Step Reasoning",
+              hint: "Outputs show verifiable logic so educated professionals understand and approve decisions—no rubber-stamping.",
+              scores: { cohere: 0.5, deepseek: 0.5, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Native grounded citations link claims to exact source spans, aiding human verification, though no anti-rubber-stamp rule exists.",
+                deepseek: "Exposes chain-of-thought reasoning tokens, but lacks institutional safeguards against passive human approval.",
+                google: "Summarized thinking traces available, but no requirement that certified professionals verify underlying logic.",
+                openai: "Hides raw chain-of-thought behind summaries; no legal mechanism preventing cognitive offloading.",
+                anthropic: "Extended thinking mode assists review, but enterprise tools target end-to-end replacement of human analysis."
+              }
+            },
+            {
+              code: "3C",
+              name: "Ban on Unaudited Internal 'Shadow' Frontier Models",
+              hint: "Vendors active in Canada cannot secretly use uninspected internal models for business/R&D advantage.",
+              scores: { cohere: 0.5, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Releases flagship weights openly, though internal pre-release checkpoints are not subject to federal audit.",
+                deepseek: "Internal R&D models are developed outside Canadian oversight prior to public MIT weight drops.",
+                google: "Operates uninspected internal Gemini checkpoints for engineering and product optimization before release.",
+                openai: "Runs powerful unreleased internal frontier models for coding and vulnerability discovery without federal escrow.",
+                anthropic: "Confirmed operating unreleased internal models (Models 2–4) for internal engineering and security before public disclosure."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 4,
+          title: "Gate 4: One-Third Human Workload Mandate",
+          badge: "2 Sub-Criteria • Operational Continuity",
+          criteria: [
+            {
+              code: "4A",
+              name: "≥ 33.3% Equivalent Human Operational Execution Floor",
+              hint: "Corporations and government bodies must keep at least 1/3 of equivalent work executed directly by humans (paying standard income/payroll taxes).",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "No Canadian statutory requirement or platform guardrail enforcing a 33.3% human work floor.",
+                deepseek: "Open-weight deployment imposes zero workforce retention requirements on adopters.",
+                google: "Enterprise AI pitches focus on maximum workflow automation rather than preserving a 1/3 human floor.",
+                openai: "No contractual or statutory 33.3% human operational execution requirement in Canada.",
+                anthropic: "Enterprise case studies emphasize automating 70–90% of routine knowledge workflows."
+              }
+            },
+            {
+              code: "4B",
+              name: "Manual Failover Drills & Institutional Muscle Memory",
+              hint: "Mandatory readiness drills proving critical sectors can operate manually if AI systems fail or are shut down.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "No regulatory requirement for client organizations to run manual non-AI failover drills.",
+                deepseek: "No institutional continuity or manual failover certification attached to model use.",
+                google: "Cloud resilience covers server uptime, not human manual-operation readiness during AI shutdowns.",
+                openai: "No manual failover drill requirement for Canadian corporate or public-sector users.",
+                anthropic: "No requirement for enterprise customers to maintain manual operational fallback capability."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 5,
+          title: "Gate 5: National Security & Epistemic Integrity",
+          badge: "2 Sub-Criteria • Defence & Truth Verification",
+          criteria: [
+            {
+              code: "5A",
+              name: "Binding Federal Red-Teaming (CSE / CAISI CBRN & Cyber)",
+              hint: "Mandatory pre-deployment security clearance by Canada's CSE and CAISI against CBRN and grid attacks.",
+              scores: { cohere: 0.5, deepseek: 0.0, google: 0.5, openai: 0.5, anthropic: 0.5 },
+              evidence: {
+                cohere: "Formal MOU with Canadian AISI (CAISI) and Paris AI safety signatory, but binding statutory CSE gate is absent.",
+                deepseek: "No security clearance or red-teaming certification from Canada's Communications Security Establishment (CSE).",
+                google: "Evaluated by US/UK safety institutes under Frontier Safety Framework; voluntary engagement in Canada.",
+                openai: "Tested by US/UK AISI and external red teams; no binding Canadian statutory security clearance.",
+                anthropic: "Strict Responsible Scaling Policy (RSP) and US/UK AISI testing, but no mandatory CSE clearance in Canada."
+              }
+            },
+            {
+              code: "5B",
+              name: "Mandatory Cryptographic Provenance Watermarking",
+              hint: "Tamper-evident cryptographic watermarking on all synthetic text, code, audio, and video outputs.",
+              scores: { cohere: 0.5, deepseek: 0.0, google: 0.5, openai: 0.5, anthropic: 0.0 },
+              evidence: {
+                cohere: "Supports cryptographic text watermarking in EU Model Vault for EU AI Act, not mandated across Canada.",
+                deepseek: "Does not enforce mandatory cryptographic provenance watermarking on model outputs.",
+                google: "Deploys SynthID watermarking across media/text, though not universally enforced under Canadian statute.",
+                openai: "Implements C2PA metadata on image/audio generation, but lacks universal cryptographic text watermarking.",
+                anthropic: "Prohibits deceptive influence in policy, but lacks mandatory cryptographic provenance watermarking."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 6,
+          title: "Gate 6: Verified Human Identity (API Gatekeeping)",
+          badge: "2 Sub-Criteria • Proof-of-Personhood",
+          criteria: [
+            {
+              code: "6A",
+              name: "Cryptographic Proof-of-Personhood for API / Commands",
+              hint: "Every API call and system prompt must be cryptographically linked to a verified human identity.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Uses standard enterprise IAM and developer API keys rather than cryptographic proof-of-personhood.",
+                deepseek: "Open weights and API use standard keys with zero human-identity verification.",
+                google: "Google Cloud IAM authenticates billing accounts/service accounts, not verified human individuals.",
+                openai: "Standard organization API keys and OAuth tokens without cryptographic proof-of-personhood.",
+                anthropic: "Uses standard API keys and AWS IAM credentials; no cryptographic human-ID verification per call."
+              }
+            },
+            {
+              code: "6B",
+              name: "Automated Bot-Swarm & Anonymous Access Firewall",
+              hint: "Technical prevention of anonymous bot swarms, synthetic influence farms, and unverified automated accounts.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Relies on reactive terms-of-service enforcement rather than a hardware/ID anti-bot firewall.",
+                deepseek: "Self-hosted weights can be invoked programmatically at unlimited scale without identity gating.",
+                google: "Standard rate-limiting and abuse detection, not a statutory proof-of-personhood firewall.",
+                openai: "Post-hoc threat monitoring detects abuse after deployment rather than blocking unverified API access upfront.",
+                anthropic: "Threat reports confirm state-backed actors operated fake account networks via Claude before post-hoc bans."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 7,
+          title: "Gate 7: Public Utility & 2/3 Payroll-Equivalent Robot Tax",
+          badge: "2 Sub-Criteria • Rate Caps & GBI Tax",
+          criteria: [
+            {
+              code: "7A",
+              name: "Cost-of-Service Pricing & Profit Caps (Utility Status)",
+              hint: "Approved commercial models operate as regulated public utilities with audited rate and profit ceilings.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Commercial market pricing; Ottawa's $1.84B backing carries no public-utility rate or profit caps.",
+                deepseek: "Unregulated commercial API pricing or self-hosted compute; not regulated as a Canadian utility.",
+                google: "Unregulated global commercial pricing tiers set by Alphabet.",
+                openai: "For-profit commercial pricing with zero public-utility rate-of-return regulation.",
+                anthropic: "Venture-backed commercial token pricing with no utility price or profit limits."
+              }
+            },
+            {
+              code: "7B",
+              name: "2/3 Displaced Workforce Payroll-Equivalent Robot Tax (Funding GBI)",
+              hint: "Companies pay an AI/Robot tax matching the lost federal/provincial income tax, CPP, and EI of the up to 2/3 employees replaced by AI—keeping Ottawa fiscally whole while firms still save net wages.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Subject only to standard corporate/sales taxes; no payroll-equivalent Robot Tax collected on automated roles.",
+                deepseek: "No Canadian payroll-equivalent Robot Tax levied when firms replace staff with self-hosted models.",
+                google: "No Canadian Robot Tax recovering displaced workers' income tax, CPP, and EI contributions.",
+                openai: "Standard GST/HST applies, with zero payroll-equivalent Robot Tax for displaced roles.",
+                anthropic: "No Canadian Robot Tax recovering lost government payroll deductions when enterprise teams automate 2/3 of roles."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 8,
+          title: "Gate 8: Ecological & Resource Sustainability Caps",
+          badge: "3 Sub-Criteria • Energy, Water & Heat",
+          criteria: [
+            {
+              code: "8A",
+              name: "Net-New Clean Energy & Provincial Grid Protection",
+              hint: "Mandatory zero-emission power preventing AI data centers from straining public grids or burning fossil fuels.",
+              scores: { cohere: 0.5, deepseek: 0.5, google: 0.5, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Signed Ottawa's Nov 2026 grid-protection principles; Canadian sites benefit from hydro, though US CoreWeave mix varies.",
+                deepseek: "Scores partial when self-hosted on clean Canadian provincial grids (BC/QC/ON), though training used Chinese grid mix.",
+                google: "24/7 carbon-free energy matching goals in Canadian cloud regions, though binding statutory grid caps are absent.",
+                openai: "Relies heavily on massive US gas/grid expansion projects without binding net-new clean power mandates in Canada.",
+                anthropic: "Leases compute at natural-gas-powered facilities and recruited gas supply staff in late 2026; lacks full emissions disclosure."
+              }
+            },
+            {
+              code: "8B",
+              name: "Closed-Loop Freshwater Cooling & Watershed Caps",
+              hint: "Hard caps on evaporative freshwater consumption to protect Canadian watersheds and biodiversity.",
+              scores: { cohere: 0.5, deepseek: 0.0, google: 0.5, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Federal compute funding mandates environmental water assessments; signed voluntary water stewardship pledge.",
+                deepseek: "No binding closed-loop freshwater cooling certification attached to model deployment.",
+                google: "Publishes regional water replenishment metrics and adopts air/closed-loop cooling in newer builds.",
+                openai: "Lacks binding watershed withdrawal caps or closed-loop guarantees for Canadian compute partners.",
+                anthropic: "Broad pledges on cooling efficiency, but zero binding closed-loop water disclosures for Canadian sites."
+              }
+            },
+            {
+              code: "8C",
+              name: "Mandatory Waste-Heat Thermal Recycling",
+              hint: "Data centers must capture and route excess server heat to district heating, greenhouses, or industry.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "No statutory requirement for Cohere or its data center partners to recycle waste thermal energy.",
+                deepseek: "No thermal recycling requirement enforced on Canadian self-hosted infrastructure.",
+                google: "Pilot heat-recovery projects exist in Europe, but not mandated across Canadian facilities.",
+                openai: "Zero waste-heat thermal recycling mandate in place.",
+                anthropic: "No waste-heat capture or district heating requirement across leased data centers."
+              }
+            }
+          ]
+        },
+        {
+          gateNum: 9,
+          title: "Gate 9: Statutory Enforcement & Deterrence Penalties",
+          badge: "2 Sub-Criteria • Legal Accountability",
+          criteria: [
+            {
+              code: "9A",
+              name: "Global Revenue Fines & Profit Disgorgement",
+              hint: "Severe statutory fines (% of global turnover) and profit clawbacks for using uncertified AI in Canada.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "Following the 2025 lapse of federal AIDA, Canada has no AI-specific global revenue fine regime.",
+                deepseek: "No AI statutory fine or profit disgorgement regime exists in federal Canadian law.",
+                google: "Governed by general privacy/competition statutes rather than an AI utility fine regime.",
+                openai: "No statutory AI profit disgorgement penalties active in Canada.",
+                anthropic: "Subject only to existing privacy/financial rules (PIPEDA, Law 25, OSFI) without AI-specific turnover fines."
+              }
+            },
+            {
+              code: "9B",
+              name: "Personal Executive Liability & Market Access Bans",
+              hint: "Personal legal liability for corporate directors and ISP/payment blocks against uncertified foreign models.",
+              scores: { cohere: 0.0, deepseek: 0.0, google: 0.0, openai: 0.0, anthropic: 0.0 },
+              evidence: {
+                cohere: "No personal director liability or utility licensing revocation statute in force.",
+                deepseek: "No federal market-access licensing gate or executive liability statute in Canada.",
+                google: "No personal director liability for AI compliance certifications under current Canadian law.",
+                openai: "No statutory market-ban or ISP-blocking mechanism for uncertified AI APIs.",
+                anthropic: "No personal corporate officer liability or AI utility licensing regime in Canada."
+              }
+            }
+          ]
+        }
+      ];
+
+      /* ----------------------------------------------------------------------
+         2. TAB NAVIGATION
+         ---------------------------------------------------------------------- */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.getAttribute("data-tab");
+          tabBtns.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          tabPanels.forEach((p) => p.classList.remove("active"));
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+          document.getElementById(targetId).classList.add("active");
+
+          if (targetId === "tab-scorecard" && tradeoffChart) {
+            tradeoffChart.resize();
+          }
+          if (targetId === "tab-simulator" && fiscalStackChart) {
+            fiscalStackChart.resize();
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         3. TAB 1: INTERACTIVE 4-OUTCOME CONTROL SPECTRUM
+         ---------------------------------------------------------------------- */
+      let selectedOutcomeId = "symbiote";
+      const outcomeCardsContainer = document.getElementById("outcome-cards-container");
+      const outcomeDetailPanel = document.getElementById("outcome-detail-panel");
+
+      function renderOutcomes() {
+        outcomeCardsContainer.innerHTML = CONTROL_OUTCOMES.map((o) => {
+          const isSelected = o.id === selectedOutcomeId;
+          return `
+            <div class="outcome-card ${isSelected ? "selected" : ""}" data-id="${o.id}" data-zone="${o.zone}" role="button" tabindex="0">
+              <div>
+                <span class="outcome-tag ${o.tagClass}">${o.tagText}</span>
+                <div class="outcome-title">${o.title}</div>
+                <div class="outcome-sub">${o.shortDesc}</div>
+              </div>
+              <div class="outcome-cta">
+                <span>${isSelected ? "Viewing Analysis" : "Inspect Outcome"}</span>
+                <span>${isSelected ? "&#9660;" : "&#9654;"}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const active = CONTROL_OUTCOMES.find((o) => o.id === selectedOutcomeId) || CONTROL_OUTCOMES[0];
+        outcomeDetailPanel.innerHTML = `
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <div>
+              <span class="outcome-tag ${active.tagClass}" style="margin-bottom:0.25rem;">${active.tagText}</span>
+              <h4 style="font-size:1.18rem; font-weight:800; color:var(--navy-900);">${active.title} — Structural Breakdown</h4>
+            </div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-box">
+              <h4>Power Dynamic (Human vs. AI)</h4>
+              <p>${active.powerDynamic}</p>
+            </div>
+            <div class="detail-box">
+              <h4>Societal, Cognitive &amp; Ecological Reality</h4>
+              <p>${active.societalReality}</p>
+            </div>
+            <div class="detail-box">
+              <h4>Canadian 9-Gate Regulatory Role</h4>
+              <p>${active.safeguards}</p>
+            </div>
+          </div>
+        `;
+
+        outcomeCardsContainer.querySelectorAll(".outcome-card").forEach((card) => {
+          const activate = () => {
+            selectedOutcomeId = card.getAttribute("data-id");
+            renderOutcomes();
+          };
+          card.addEventListener("click", activate);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              activate();
+            }
+          });
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         4. TAB 2: MODEL SCORECARD TABLE & CHART.JS VISUALIZER
+         ---------------------------------------------------------------------- */
+      let currentSort = "sovereignty";
+      let currentChartMode = "scatter";
+      let tradeoffChart = null;
+      const scorecardTbody = document.getElementById("scorecard-tbody");
+
+      function getSortedProviders() {
+        const list = [...PROVIDERS];
+        if (currentSort === "sovereignty") {
+          list.sort((a, b) => b.sovereigntyScore - a.sovereigntyScore);
+        } else if (currentSort === "intelligence") {
+          list.sort((a, b) => b.intelligence - a.intelligence);
+        } else if (currentSort === "cost") {
+          list.sort((a, b) => a.avgCostPer1M - b.avgCostPer1M);
+        }
+        return list;
+      }
+
+      function renderScorecardTable() {
+        const sorted = getSortedProviders();
+        scorecardTbody.innerHTML = sorted.map((p) => {
+          const sovPct = ((p.sovereigntyScore / 21) * 100).toFixed(1);
+          const chipClass = p.sovereigntyScore >= 18 ? "chip-high" : p.sovereigntyScore >= 7 ? "chip-mid" : "chip-low";
+          return `
+            <tr>
+              <td>
+                <div class="provider-name">${p.name}</div>
+                <div class="provider-model">${p.models}</div>
+                <span class="origin-badge ${p.isCanadian ? "origin-ca" : ""}">${p.origin}</span>
+              </td>
+              <td>
+                <div style="font-weight:800; font-family:var(--font-mono); font-size:0.95rem;">${p.intelligence.toFixed(1)} <span style="color:var(--slate-500); font-size:0.78rem;">/ 100</span></div>
+                <div class="metric-bar-bg">
+                  <div class="metric-bar-fill" style="width:${p.intelligence}%; background:${p.color};"></div>
+                </div>
+                <div style="font-size:0.75rem; color:var(--slate-600); margin-top:0.3rem;">${p.intelligenceLabel}</div>
+              </td>
+              <td>
+                <div style="font-weight:800; font-family:var(--font-mono); font-size:0.9rem;">${p.costDisplay}</div>
+                <div style="font-size:0.75rem; color:var(--slate-600); margin-top:0.2rem;">${p.costSub}</div>
+              </td>
+              <td>
+                <span class="score-chip ${chipClass}">${p.sovereigntyScore.toFixed(1)} / 21 (${sovPct}%)</span>
+                <div class="metric-bar-bg">
+                  <div class="metric-bar-fill" style="width:${sovPct}%; background:${p.sovereigntyScore >= 7 ? "#d97706" : "#dc2626"};"></div>
+                </div>
+                <div style="font-size:0.73rem; color:var(--maple-red-dark); font-weight:700; margin-top:0.25rem;">Fails Utility Standard (18/21 req.)</div>
+              </td>
+              <td style="font-size:0.84rem; color:var(--navy-800); max-width:340px;">
+                ${p.summaryNote}
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      function renderVisualChart() {
+        const ctx = document.getElementById("tradeoff-canvas");
+        if (!ctx) return;
+
+        if (tradeoffChart) {
+          tradeoffChart.destroy();
+        }
+
+        if (typeof Chart === "undefined") return;
+
+        if (currentChartMode === "scatter") {
+          document.getElementById("chart-caption").textContent =
+            "* Bubble radius scales with blended API token cost. All five commercial/open-weight models currently fall far left of the 18.0 / 21.0 Certified Canadian Public Utility threshold.";
+
+          const utilityZonePlugin = {
+            id: "utilityZone",
+            beforeDraw(chart) {
+              const { ctx: c, chartArea, scales } = chart;
+              if (!chartArea || !scales.x || !scales.y) return;
+              const x18 = scales.x.getPixelForValue(18);
+              const x21 = scales.x.getPixelForValue(21);
+              c.save();
+              c.fillStyle = "rgba(5, 150, 105, 0.08)";
+              c.fillRect(x18, chartArea.top, x21 - x18, chartArea.bottom - chartArea.top);
+              c.strokeStyle = "#059669";
+              c.lineWidth = 1.5;
+              c.setLineDash([5, 4]);
+              c.beginPath();
+              c.moveTo(x18, chartArea.top);
+              c.lineTo(x18, chartArea.bottom);
+              c.stroke();
+              c.fillStyle = "#047857";
+              c.font = "bold 10px sans-serif";
+              c.textAlign = "center";
+              c.fillText("CERTIFIED UTILITY (≥18)", (x18 + x21) / 2, chartArea.top + 14);
+              c.restore();
+            }
+          };
+
+          tradeoffChart = new Chart(ctx, {
+            type: "bubble",
+            data: {
+              datasets: PROVIDERS.map((p) => ({
+                label: `${p.name} (${p.sovereigntyScore}/21)`,
+                data: [{
+                  x: p.sovereigntyScore,
+                  y: p.intelligence,
+                  r: Math.max(9, Math.min(22, 8 + p.avgCostPer1M * 0.95)),
+                  provider: p
+                }],
+                backgroundColor: p.color + "44",
+                borderColor: p.color,
+                borderWidth: 2.5
+              }))
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  callbacks: {
+                    label(context) {
+                      const p = context.raw.provider;
+                      return [
+                        `${p.name} (${p.models})`,
+                        `Canadian Sovereignty: ${p.sovereigntyScore.toFixed(1)} / 21 (${((p.sovereigntyScore / 21) * 100).toFixed(1)}%)`,
+                        `Intelligence Rating: ${p.intelligence.toFixed(1)} / 100`,
+                        `API Cost: ${p.costDisplay} (${p.costSub})`
+                      ];
+                    }
+                  }
+                }
+              },
+              scales: {
+                x: {
+                  min: 0,
+                  max: 21,
+                  title: {
+                    display: true,
+                    text: "Canadian Sovereignty & Utility Compliance Score (Out of 21 Sub-Criteria)",
+                    font: { weight: "bold", size: 12 },
+                    color: "#1e293b"
+                  },
+                  grid: { color: "#e2e8f0" }
+                },
+                y: {
+                  min: 35,
+                  max: 100,
+                  title: {
+                    display: true,
+                    text: "Intelligence Capability Rating (/100)",
+                    font: { weight: "bold", size: 12 },
+                    color: "#1e293b"
+                  },
+                  grid: { color: "#e2e8f0" }
+                }
+              }
+            },
+            plugins: [utilityZonePlugin]
+          });
+        } else {
+          document.getElementById("chart-caption").textContent =
+            "* Dark slate bars show raw Intelligence Rating (%); colored bars show Canadian 21-Point Sovereignty & Utility compliance (%).";
+
+          tradeoffChart = new Chart(ctx, {
+            type: "bar",
+            data: {
+              labels: PROVIDERS.map((p) => `${p.name} (${p.costDisplay})`),
+              datasets: [
+                {
+                  label: "Intelligence Rating (/100)",
+                  data: PROVIDERS.map((p) => p.intelligence),
+                  backgroundColor: "#1e293b",
+                  borderRadius: 5
+                },
+                {
+                  label: "Canadian Sovereignty Compliance (%)",
+                  data: PROVIDERS.map((p) => Number(((p.sovereigntyScore / 21) * 100).toFixed(1))),
+                  backgroundColor: PROVIDERS.map((p) => p.color),
+                  borderRadius: 5
+                }
+              ]
+            },
+            options: {
+              indexAxis: "y",
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  position: "top",
+                  labels: { font: { weight: "bold", size: 11 } }
+                }
+              },
+              scales: {
+                x: {
+                  min: 0,
+                  max: 100,
+                  title: {
+                    display: true,
+                    text: "Percentage Score (%)",
+                    font: { weight: "bold", size: 12 }
+                  },
+                  grid: { color: "#e2e8f0" }
+                },
+                y: {
+                  grid: { display: false },
+                  ticks: { font: { weight: "bold", size: 11 } }
+                }
+              }
+            }
+          });
+        }
+      }
+
+      document.getElementById("chart-mode-toggle").addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        document.querySelectorAll("#chart-mode-toggle .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentChartMode = btn.getAttribute("data-mode");
+        renderVisualChart();
+      });
+
+      document.getElementById("table-sort-controls").addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill-btn");
+        if (!btn) return;
+        document.querySelectorAll("#table-sort-controls .pill-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentSort = btn.getAttribute("data-sort");
+        renderScorecardTable();
+      });
+
+      /* ----------------------------------------------------------------------
+         5. TAB 3: 9-GATE / 21-POINT AUDIT MATRIX
+         ---------------------------------------------------------------------- */
+      let visibleProviders = new Set(["cohere", "deepseek", "google", "openai", "anthropic"]);
+      let selectedGateFilter = "all";
+      const openDrawers = new Set(["3C", "4A", "7B"]);
+
+      const matrixProviderToggles = document.getElementById("matrix-provider-toggles");
+      const matrixContainer = document.getElementById("matrix-container");
+      const gateFilterSelect = document.getElementById("gate-filter");
+
+      function renderProviderToggles() {
+        matrixProviderToggles.innerHTML = PROVIDERS.map((p) => {
+          const isActive = visibleProviders.has(p.id);
+          return `
+            <button class="prov-toggle ${isActive ? "active" : ""}" data-prov="${p.id}">
+              <span class="dot" style="background:${p.color};"></span>
+              ${p.name}
+            </button>
+          `;
+        }).join("");
+
+        matrixProviderToggles.querySelectorAll(".prov-toggle").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-prov");
+            if (visibleProviders.has(id)) {
+              if (visibleProviders.size > 1) visibleProviders.delete(id);
+            } else {
+              visibleProviders.add(id);
+            }
+            renderProviderToggles();
+            renderAuditMatrix();
+          });
+        });
+      }
+
+      function formatScoreBadge(score) {
+        if (score === 1.0) return `<span class="score-pill sp-1">1.0 PASS</span>`;
+        if (score === 0.5) return `<span class="score-pill sp-05">0.5 PARTIAL</span>`;
+        return `<span class="score-pill sp-0">0.0 FAIL</span>`;
+      }
+
+      function renderAuditMatrix() {
+        const activeProvs = PROVIDERS.filter((p) => visibleProviders.has(p.id));
+        const filteredGates = selectedGateFilter === "all"
+          ? GATES
+          : GATES.filter((g) => String(g.gateNum) === selectedGateFilter);
+
+        matrixContainer.innerHTML = filteredGates.map((gate) => {
+          const rowsHtml = gate.criteria.map((crit) => {
+            const isDrawerOpen = openDrawers.has(crit.code);
+            const scoreCols = activeProvs.map((p) => {
+              const val = crit.scores[p.id];
+              return `
+                <div style="display:flex; flex-direction:column; align-items:flex-start; gap:0.2rem;">
+                  <span style="font-size:0.7rem; font-weight:700; color:var(--slate-500);">${p.name}</span>
+                  ${formatScoreBadge(val)}
+                </div>
+              `;
+            }).join("");
+
+            const evidenceCols = activeProvs.map((p) => {
+              const val = crit.scores[p.id];
+              return `
+                <div class="evidence-item">
+                  <strong>
+                    <span>${p.name}</span>
+                    <span style="font-family:var(--font-mono); font-size:0.75rem;">${val.toFixed(1)} / 1.0</span>
+                  </strong>
+                  <p style="color:var(--slate-600); line-height:1.45;">${crit.evidence[p.id]}</p>
+                </div>
+              `;
+            }).join("");
+
+            return `
+              <div class="sub-row">
+                <div class="sub-row-main" style="--col-count:${activeProvs.length};" data-code="${crit.code}">
+                  <div>
+                    <div><span class="sub-code">${crit.code}</span> <span class="sub-name">${crit.name}</span></div>
+                    <div class="sub-hint">${crit.hint} <span style="color:var(--blue-600); font-weight:600;">(${isDrawerOpen ? "Hide evidence" : "Click for audit evidence"})</span></div>
+                  </div>
+                  ${scoreCols}
+                </div>
+                <div class="evidence-drawer ${isDrawerOpen ? "open" : ""}" id="drawer-${crit.code}">
+                  <div style="font-size:0.76rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--navy-800);">
+                    December 2026 Audit Evidence — Criterion ${crit.code}
+                  </div>
+                  <div class="evidence-grid">
+                    ${evidenceCols}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="gate-group">
+              <div class="gate-header">
+                <div class="gate-title">${gate.title}</div>
+                <span class="gate-badge">${gate.badge}</span>
+              </div>
+              ${rowsHtml}
+            </div>
+          `;
+        }).join("");
+
+        matrixContainer.querySelectorAll(".sub-row-main").forEach((row) => {
+          row.addEventListener("click", () => {
+            const code = row.getAttribute("data-code");
+            if (openDrawers.has(code)) {
+              openDrawers.delete(code);
+            } else {
+              openDrawers.add(code);
+            }
+            renderAuditMatrix();
+          });
+        });
+      }
+
+      gateFilterSelect.addEventListener("change", (e) => {
+        selectedGateFilter = e.target.value;
+        renderAuditMatrix();
+      });
+
+      /* ----------------------------------------------------------------------
+         6. TAB 4A: 2026 CANADIAN 1/3 HUMAN + 2/3 ROBOT TAX CALCULATOR
+         ---------------------------------------------------------------------- */
+      let fiscalStackChart = null;
+
+      function compute2026CanadianEmployeeTaxes(grossSalary) {
+        // 1. 2026 Federal Income Tax (14% to $58,523; 20.5% to $117,045; 26% to $181,440; BPA $16,452)
+        const bpaFed = 16452;
+        let fedGrossTax = 0;
+        if (grossSalary <= 58523) {
+          fedGrossTax = grossSalary * 0.14;
+        } else if (grossSalary <= 117045) {
+          fedGrossTax = 58523 * 0.14 + (grossSalary - 58523) * 0.205;
+        } else {
+          fedGrossTax = 58523 * 0.14 + (117045 - 58523) * 0.205 + (grossSalary - 117045) * 0.26;
+        }
+
+        // 2. 2026 CPP (5.95% on $3,500 to $74,600) + CPP2 (4.0% on $74,600 to $85,000)
+        const cpp1 = Math.max(0, Math.min(grossSalary, 74600) - 3500) * 0.0595;
+        const cpp2 = Math.max(0, Math.min(grossSalary, 85000) - 74600) * 0.04;
+        const empCPP = cpp1 + cpp2;
+        const erCPP = empCPP;
+
+        // 3. 2026 EI (1.63% employee, 2.282% employer up to $68,900)
+        const empEI = Math.min(grossSalary, 68900) * 0.0163;
+        const erEI = Math.min(grossSalary, 68900) * 0.02282;
+
+        // Canada Employment Amount ($1,471) + BPA + CPP/EI credits at 14%
+        const fedCredits = (bpaFed + 1471 + empCPP + empEI) * 0.14;
+        const fedTax = Math.max(0, fedGrossTax - fedCredits);
+
+        // 4. 2026 Ontario Provincial Tax (5.05% to $53,891; 9.15% to $107,785; 11.16% above; BPA $12,989)
+        const bpaProv = 12989;
+        let provGross = 0;
+        if (grossSalary <= 53891) {
+          provGross = grossSalary * 0.0505;
+        } else if (grossSalary <= 107785) {
+          provGross = 53891 * 0.0505 + (grossSalary - 53891) * 0.0915;
+        } else {
+          provGross = 53891 * 0.0505 + (107785 - 53891) * 0.0915 + (grossSalary - 107785) * 0.1116;
+        }
+        const provCredits = (bpaProv + empCPP + empEI) * 0.0505;
+        let provTax = Math.max(0, provGross - provCredits);
+        // Ontario Surtax (20% over $5,818 + 36% over $7,446)
+        if (provTax > 5818) {
+          provTax += (provTax - 5818) * 0.20;
+        }
+        if (provTax > 7446) {
+          provTax += (provTax - 7446) * 0.36;
+        }
+
+        // 5. Employer Health Tax (Ontario EHT benchmark ~1.95%)
+        const erEHT = grossSalary * 0.0195;
+
+        const employeeDeductions = fedTax + provTax + empCPP + empEI;
+        const employerPayrollTaxes = erCPP + erEI + erEHT;
+        const totalGovTaxPerWorker = employeeDeductions + employerPayrollTaxes;
+        const netTakeHomePay = grossSalary - employeeDeductions;
+        const totalEmployerCostPerWorker = grossSalary + employerPayrollTaxes;
+
+        return {
+          fedTax,
+          provTax,
+          empCPP,
+          empEI,
+          erCPP,
+          erEI,
+          erEHT,
+          employeeDeductions,
+          employerPayrollTaxes,
+          totalGovTaxPerWorker,
+          netTakeHomePay,
+          totalEmployerCostPerWorker
+        };
+      }
+
+      function formatCAD(num) {
+        return "$" + Math.round(num).toLocaleString("en-CA");
+      }
+
+      function updateRobotTaxCalculator() {
+        const totalStaff = parseInt(document.getElementById("calc-workforce").value, 10);
+        const avgSalary = parseInt(document.getElementById("calc-salary").value, 10);
+        const humanSharePct = parseFloat(document.getElementById("calc-human-share").value);
+        const robotTaxRatePct = parseInt(document.getElementById("calc-robot-tax-rate").value, 10);
+        const aiCostPerRole = parseInt(document.getElementById("calc-ai-cost").value, 10);
+
+        const retainedHumans = Math.round(totalStaff * (humanSharePct / 100));
+        const replacedRoles = totalStaff - retainedHumans;
+
+        document.getElementById("val-workforce").textContent = `${totalStaff.toLocaleString()} employees`;
+        document.getElementById("val-salary").textContent = `${formatCAD(avgSalary)} CAD`;
+        document.getElementById("val-human-share").textContent = `${humanSharePct.toFixed(1)}% (${retainedHumans.toLocaleString()} humans)`;
+        document.getElementById("val-robot-tax-rate").textContent = `${robotTaxRatePct}%`;
+        document.getElementById("val-ai-cost").textContent = `${formatCAD(aiCostPerRole)} CAD/yr`;
+
+        const alertEl = document.getElementById("human-floor-alert");
+        if (humanSharePct < 33.3) {
+          alertEl.classList.add("visible");
+        } else {
+          alertEl.classList.remove("visible");
+        }
+
+        const perWorker = compute2026CanadianEmployeeTaxes(avgSalary);
+
+        // Pre-AI Baseline (100% Human)
+        const preAiNetWages = totalStaff * perWorker.netTakeHomePay;
+        const preAiGovRevenue = totalStaff * perWorker.totalGovTaxPerWorker;
+        const preAiTotalCorpCost = totalStaff * perWorker.totalEmployerCostPerWorker;
+
+        // Post-AI Model (Retained Humans + AI Utility Compute + Equivalent Robot Tax on Replaced Roles)
+        const postAiHumanNetWages = retainedHumans * perWorker.netTakeHomePay;
+        const postAiHumanGovTax = retainedHumans * perWorker.totalGovTaxPerWorker;
+        const postAiComputeCost = replacedRoles * aiCostPerRole;
+        const postAiRobotTax = replacedRoles * perWorker.totalGovTaxPerWorker * (robotTaxRatePct / 100);
+
+        const postAiTotalGovRevenue = postAiHumanGovTax + postAiRobotTax;
+        const postAiTotalCorpCost = postAiHumanNetWages + postAiHumanGovTax + postAiComputeCost + postAiRobotTax;
+
+        const netCorpSavings = preAiTotalCorpCost - postAiTotalCorpCost;
+        const savingsPct = preAiTotalCorpCost > 0 ? (netCorpSavings / preAiTotalCorpCost) * 100 : 0;
+
+        const govDelta = postAiTotalGovRevenue - preAiGovRevenue;
+        const govRatioPct = preAiGovRevenue > 0 ? (postAiTotalGovRevenue / preAiGovRevenue) * 100 : 100;
+
+        // Update KPI Cards
+        const savingsEl = document.getElementById("kpi-corp-savings");
+        savingsEl.textContent = (netCorpSavings >= 0 ? "" : "-") + formatCAD(Math.abs(netCorpSavings));
+        document.getElementById("kpi-corp-savings-pct").textContent =
+          `${savingsPct.toFixed(1)}% net corporate cost savings (${replacedRoles.toLocaleString()} roles automated)`;
+
+        document.getElementById("kpi-gov-revenue").textContent = formatCAD(postAiTotalGovRevenue);
+        if (Math.abs(govDelta) < 10) {
+          document.getElementById("kpi-gov-delta").textContent = "100.0% preserved ($0 fiscal shortfall for GBI)";
+        } else if (govDelta > 0) {
+          document.getElementById("kpi-gov-delta").textContent = `${govRatioPct.toFixed(1)}% (+${formatCAD(govDelta)} GBI & Restoration surplus)`;
+        } else {
+          document.getElementById("kpi-gov-delta").textContent = `${govRatioPct.toFixed(1)}% (-${formatCAD(Math.abs(govDelta))} public treasury shortfall)`;
+        }
+
+        // Update Ledger Table
+        document.getElementById("fiscal-ledger-tbody").innerHTML = `
+          <tr>
+            <td>Net Take-Home Pay Paid to Human Staff</td>
+            <td class="mono">${formatCAD(preAiNetWages)}</td>
+            <td class="mono">${formatCAD(postAiHumanNetWages)}</td>
+          </tr>
+          <tr>
+            <td>Human Payroll &amp; Income Taxes Remitted (${retainedHumans.toLocaleString()} staff)</td>
+            <td class="mono">${formatCAD(preAiGovRevenue)}</td>
+            <td class="mono">${formatCAD(postAiHumanGovTax)}</td>
+          </tr>
+          <tr>
+            <td>AI Utility Compute &amp; API Spend (${replacedRoles.toLocaleString()} roles)</td>
+            <td class="mono">$0</td>
+            <td class="mono">${formatCAD(postAiComputeCost)}</td>
+          </tr>
+          <tr>
+            <td><strong>2/3 Equivalent AI / Robot Tax Paid to Ottawa</strong></td>
+            <td class="mono">$0</td>
+            <td class="mono" style="color:var(--blue-600);">${formatCAD(postAiRobotTax)}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Corporate Expenditure</td>
+            <td class="mono">${formatCAD(preAiTotalCorpCost)}</td>
+            <td class="mono">${formatCAD(postAiTotalCorpCost)}</td>
+          </tr>
+          <tr class="total-row">
+            <td>Total Public Treasury Revenue (Human Taxes + Robot Tax)</td>
+            <td class="mono">${formatCAD(preAiGovRevenue)}</td>
+            <td class="mono" style="color:var(--blue-600);">${formatCAD(postAiTotalGovRevenue)}</td>
+          </tr>
+        `;
+
+        // Update Stacked Bar Chart
+        renderFiscalStackChart({
+          preAiNetWages,
+          preAiGovRevenue,
+          postAiHumanNetWages,
+          postAiHumanGovTax,
+          postAiRobotTax,
+          postAiComputeCost,
+          netCorpSavings: Math.max(0, netCorpSavings)
+        });
+      }
+
+      function renderFiscalStackChart(m) {
+        const ctx = document.getElementById("fiscal-stack-canvas");
+        if (!ctx || typeof Chart === "undefined") return;
+
+        if (fiscalStackChart) {
+          fiscalStackChart.destroy();
+        }
+
+        fiscalStackChart = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: ["Pre-AI (100% Human)", "Post-AI (1/3 Human + 2/3 Robot Tax)"],
+            datasets: [
+              {
+                label: "Human Net Take-Home Pay",
+                data: [m.preAiNetWages / 1e6, m.postAiHumanNetWages / 1e6],
+                backgroundColor: "#64748b",
+                borderRadius: 3
+              },
+              {
+                label: "Human Income & Payroll Taxes",
+                data: [m.preAiGovRevenue / 1e6, m.postAiHumanGovTax / 1e6],
+                backgroundColor: "#2563eb",
+                borderRadius: 3
+              },
+              {
+                label: "Equivalent AI / Robot Tax (GBI Fund)",
+                data: [0, m.postAiRobotTax / 1e6],
+                backgroundColor: "#dc2626",
+                borderRadius: 3
+              },
+              {
+                label: "AI Utility Compute Cost",
+                data: [0, m.postAiComputeCost / 1e6],
+                backgroundColor: "#d97706",
+                borderRadius: 3
+              },
+              {
+                label: "Net Corporate Savings Captured",
+                data: [0, m.netCorpSavings / 1e6],
+                backgroundColor: "#059669",
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: "bottom",
+                labels: { boxWidth: 11, font: { size: 10.5, weight: "bold" } }
+              },
+              tooltip: {
+                callbacks: {
+                  label(c) {
+                    return `${c.dataset.label}: $${c.raw.toFixed(2)}M CAD`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                stacked: true,
+                title: {
+                  display: true,
+                  text: "Annual Expenditure & Treasury Allocation ($ Millions CAD)",
+                  font: { size: 11, weight: "bold" }
+                },
+                grid: { color: "#e2e8f0" }
+              },
+              y: {
+                stacked: true,
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: "bold" } }
+              }
+            }
+          }
+        });
+      }
+
+      ["calc-workforce", "calc-salary", "calc-human-share", "calc-robot-tax-rate", "calc-ai-cost"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateRobotTaxCalculator);
+      });
+
+      /* ----------------------------------------------------------------------
+         7. TAB 4B: 21-POINT GATE CERTIFICATION SIMULATOR
+         ---------------------------------------------------------------------- */
+      const simState = {};
+      const allCriteria = GATES.flatMap((g) => g.criteria);
+
+      function loadPreset(presetKey) {
+        allCriteria.forEach((c) => {
+          if (presetKey === "ideal") {
+            simState[c.code] = 1.0;
+          } else {
+            simState[c.code] = c.scores[presetKey] ?? 0.0;
+          }
+        });
+        renderSimulatorChecklist();
+        updateSimulatorResults();
+      }
+
+      const simChecklistContainer = document.getElementById("sim-checklist-container");
+
+      function renderSimulatorChecklist() {
+        simChecklistContainer.innerHTML = GATES.map((gate) => {
+          const itemsHtml = gate.criteria.map((c) => {
+            const val = simState[c.code];
+            return `
+              <div class="sim-item">
+                <div class="sim-label">
+                  <span class="sub-code">${c.code}</span> ${c.name}
+                </div>
+                <div class="tri-toggle" data-code="${c.code}">
+                  <button type="button" class="tri-btn ${val === 0 ? "active-0" : ""}" data-val="0">0.0 Fail</button>
+                  <button type="button" class="tri-btn ${val === 0.5 ? "active-05" : ""}" data-val="0.5">0.5 Partial</button>
+                  <button type="button" class="tri-btn ${val === 1 ? "active-1" : ""}" data-val="1">1.0 Pass</button>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="sim-gate-block">
+              <div class="sim-gate-title">${gate.title}</div>
+              ${itemsHtml}
+            </div>
+          `;
+        }).join("");
+
+        simChecklistContainer.querySelectorAll(".tri-toggle").forEach((group) => {
+          group.addEventListener("click", (e) => {
+            const btn = e.target.closest(".tri-btn");
+            if (!btn) return;
+            const code = group.getAttribute("data-code");
+            const newVal = parseFloat(btn.getAttribute("data-val"));
+            simState[code] = newVal;
+            renderSimulatorChecklist();
+            updateSimulatorResults();
+          });
+        });
+      }
+
+      function updateSimulatorResults() {
+        let total = 0;
+        allCriteria.forEach((c) => {
+          total += simState[c.code] || 0;
+        });
+
+        const pct = (total / 21) * 100;
+        document.getElementById("sim-score-num").textContent = total.toFixed(1);
+        document.getElementById("sim-score-pct").textContent = pct.toFixed(1) + "%";
+
+        const bar = document.getElementById("sim-score-bar");
+        bar.style.width = pct + "%";
+
+        const mandatoryCodes = [
+          { code: "1A", label: "1A: 100% Canadian Physical Residency" },
+          { code: "1B", label: "1B: Zero-Exfiltration / Foreign Cloud Isolation" },
+          { code: "2A", label: "2A: Full Source Code & Weight Escrow" },
+          { code: "3A", label: "3A: Hard Technical Ban on Autonomous Agents" },
+          { code: "3C", label: "3C: Ban on Unaudited Internal Shadow Models" },
+          { code: "4A", label: "4A: ≥ 33.3% Human Operational Workload Floor" },
+          { code: "7B", label: "7B: 2/3 Payroll-Equivalent Robot Tax Remittance" }
+        ];
+
+        const blockers = [];
+        if (total < 18.0) {
+          blockers.push(`Overall score (${total.toFixed(1)}/21) is below the 18.0 (85.7%) statutory threshold.`);
+        }
+        mandatoryCodes.forEach((m) => {
+          if ((simState[m.code] || 0) === 0) {
+            blockers.push(`Critical Fail on ${m.label} (cannot be 0.0).`);
+          }
+        });
+
+        const banner = document.getElementById("sim-status-banner");
+        const blockersList = document.getElementById("sim-blockers");
+
+        if (blockers.length === 0) {
+          bar.style.background = "#059669";
+          banner.className = "status-banner status-pass";
+          banner.innerHTML = "&#9989; QUALIFIES FOR CERTIFIED CANADIAN PUBLIC UTILITY STATUS";
+          blockersList.innerHTML = "";
+        } else {
+          bar.style.background = total >= 12 ? "#d97706" : "#dc2626";
+          banner.className = "status-banner status-fail";
+          banner.innerHTML = "&#9940; FAILS UTILITY CERTIFICATION — BLOCKED FROM CANADIAN COMMERCIAL DEPLOYMENT";
+          blockersList.innerHTML = blockers.map((b) => `<li>${b}</li>`).join("");
+        }
+
+        // Control Outcome Projection
+        const outcomeTitle = document.getElementById("sim-outcome-title");
+        const outcomeDesc = document.getElementById("sim-outcome-desc");
+
+        if (simState["3A"] === 1 && simState["2A"] === 1 && simState["3C"] === 1) {
+          if (simState["4A"] >= 0.5 && simState["3B"] >= 0.5) {
+            outcomeTitle.textContent = "Outcome 1 & 2: The Tool / The Symbiote (Optimal Human Sovereignty)";
+            outcomeDesc.textContent = "Autonomous agency and shadow models are blocked, weights are escrowed, and educated humans retain operational mastery.";
+          } else {
+            outcomeTitle.textContent = "Outcome 1: The Tool (Contained, But Risk of Cognitive Deskilling)";
+            outcomeDesc.textContent = "Technical autonomy is contained, but low scores on Gate 3B/4A risk gradual erosion of human operational expertise.";
+          }
+        } else if (simState["3A"] === 0 && simState["4A"] === 0) {
+          if (simState["5A"] >= 0.5 && simState["7A"] >= 0.5) {
+            outcomeTitle.textContent = "Outcome 3: The Caretaker (Benevolent Alien Domination)";
+            outcomeDesc.textContent = "Safe and regulated on the surface, but unchecked autonomous agents and zero human work floor turn citizens into passive dependents.";
+          } else {
+            outcomeTitle.textContent = "Outcome 4: The Treacherous Turn (Existential Loss of Control)";
+            outcomeDesc.textContent = "Uninspected weights, autonomous execution agents, and unaudited shadow models leave Canadian infrastructure vulnerable to loss of control.";
+          }
+        } else {
+          outcomeTitle.textContent = "Transitional / Contested Control Zone";
+          outcomeDesc.textContent = "Partial guardrails reduce immediate catastrophic risk, but missing utility caps or human-workload mandates leave sovereignty exposed.";
+        }
+
+        // Gate 7A/7B Fiscal Summary
+        const fiscalStatusEl = document.getElementById("sim-fiscal-status");
+        if (simState["7A"] === 1 && simState["7B"] === 1) {
+          fiscalStatusEl.textContent = "Active: Cost-of-service utility rate caps + 100% Payroll-Equivalent Robot Tax on displaced roles funding Canadian GBI.";
+        } else if (simState["7A"] >= 0.5 || simState["7B"] >= 0.5) {
+          fiscalStatusEl.textContent = "Partial: Partial utility oversight or reduced Robot Tax levy; public treasury faces partial payroll-tax erosion.";
+        } else {
+          fiscalStatusEl.textContent = "Inactive: Unregulated commercial pricing and $0 Robot Tax collected on displaced human roles.";
+        }
+      }
+
+      document.getElementById("sim-presets").addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        loadPreset(btn.getAttribute("data-preset"));
+      });
+
+      /* ----------------------------------------------------------------------
+         8. INITIALIZE ALL VIEWS ON LOAD
+         ---------------------------------------------------------------------- */
+      renderOutcomes();
+      renderScorecardTable();
+      renderVisualChart();
+      renderProviderToggles();
+      renderAuditMatrix();
+      updateRobotTaxCalculator();
+      loadPreset("cohere");
+    })();
+  </script>
+</body>
+</html>
